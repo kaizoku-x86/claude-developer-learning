@@ -8,8 +8,8 @@ const bank = data.questions;
 
 test("bank validates all original questions and has no duplicates", () => {
   assert.equal(core.validateBank(bank), true);
-  assert.equal(bank.length, 74);
-  assert.equal(new Set(bank.map(q => q.question)).size, 74);
+  assert.equal(bank.length, 84);
+  assert.equal(new Set(bank.map(q => q.question)).size, bank.length);
 });
 
 for (const [version, spec] of Object.entries(core.EXAMS)) {
