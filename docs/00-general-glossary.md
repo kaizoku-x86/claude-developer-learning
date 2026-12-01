@@ -119,3 +119,17 @@ Definitions are maintained in the individual module guides; consult the linked o
 ## Module-specific glossaries
 
 This general glossary consolidates the key terminology across all modules. Topic-focused definitions and references are available in [Module 1](01-glossary.md), [Module 2](02-glossary.md), [Module 3](03-glossary.md), [Module 4](04-glossary.md), and [Module 5](05-glossary.md).
+
+## Context engineering terminology
+
+| Term | Meaning |
+|---|---|
+| Context engineering | Selecting and managing information supplied to the model for a task. |
+| Pruning | Removing unnecessary history or context. |
+| Compaction | Condensing history while retaining relevant information. |
+| Prompt caching | Reusing processing of matching prompt prefixes; does not increase context capacity. |
+| Token counting | Estimating input tokens before generation. |
+| RAG | Retrieval-augmented generation: supplying retrieved evidence at inference time. |
+| Subagent | A delegated agent with scoped instructions, tools and context. |
+
+See [context engineering](02-prompting-agents-tools.md#context-engineering) for trade-offs and official references.
