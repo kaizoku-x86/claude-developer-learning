@@ -67,3 +67,17 @@ For machine-parseable contracts, use [Structured Outputs](02-structured-outputs.
 **Debugging rule:** identify the issue → apply the smallest fix → test representative cases → check regressions. Not every problem is a prompt-writing problem.
 
 [Source — Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).
+
+## Context engineering terminology
+
+| Term | Meaning |
+|---|---|
+| Context engineering | Selecting and managing information supplied to the model for a task. |
+| Pruning | Removing unnecessary history or context. |
+| Compaction | Condensing history while retaining relevant information. |
+| Prompt caching | Reusing processing of matching prompt prefixes; does not increase context capacity. |
+| Token counting | Estimating input tokens before generation. |
+| RAG | Retrieval-augmented generation: supplying retrieved evidence at inference time. |
+| Subagent | A delegated agent with scoped instructions, tools and context. |
+
+See [context engineering](02-prompting-agents-tools.md#context-engineering) for trade-offs and official references.
