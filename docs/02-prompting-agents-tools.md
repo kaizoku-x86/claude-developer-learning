@@ -226,3 +226,27 @@ Do not include additional fields or surrounding text.
 **Curated improvement:** define urgency criteria, category precedence, and what to do when fields are missing. A production deployment blocked by an API key failure may have category `technical`, but urgency depends on an explicit impact policy. Natural-language instructions do not guarantee valid JSON: use [JSON outputs](02-structured-outputs.md) for enforced machine-readable formats, then validate business rules. Include ambiguous and missing-data test cases.
 
 Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), [Structured Outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs).
+
+## Context engineering
+
+A context window limits the input and generated output of a request, not the lifetime of a session. Select relevant history, instructions, tool definitions and retrieved evidence; reserve capacity for output. Start model evaluation with a balanced candidate such as Sonnet, then compare quality, latency and cost against smaller or larger models using representative tasks.
+
+| Strategy | Trade-off |
+|---|---|
+| Pruning or rewind | Remove irrelevant history while retaining necessary facts and valid message structure. |
+| Compaction | Summarize history to retain continuity; verify important constraints and decisions survive. |
+| Clearing | Start a fresh conversation; external project files and persistent configuration may still be available. |
+| Subagent handoff | Isolate a scoped task and return relevant findings; total token consumption is not necessarily lower. |
+
+Prompt caching reuses processing of matching prefixes, not context capacity. Explicit `cache_control` breakpoints and automatic caching are available in supported configurations. Cache reads and writes still count toward the window. Token counting estimates input size before inference; some server tools, MCP and file or URL sources are unsupported by the counting endpoint.
+
+Retrieval-augmented generation (RAG) supplies retrieved evidence to a model at inference time. Evaluate chunk boundaries, retrieval relevance and prompt assembly separately. An indexed retrieval pipeline and iterative file search are alternative or complementary designs; measure freshness, access control, retrieval quality and cost.
+
+Subagents can specialize in implementation, testing, security review or benchmarking. In Claude Code they have separate context windows and configurable models, instructions and tools. The parent should coordinate dependencies, validate results and retain critical evidence rather than relying solely on summaries.
+
+Official references:
+
+- [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
+- [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
+- [Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting)
+- [Claude Code subagents](https://code.claude.com/docs/en/sub-agents)
