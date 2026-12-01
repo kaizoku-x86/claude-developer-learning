@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-27",
+  "version": "2026-12-01",
   "source": "Original educational practice questions. Not official exam content.",
   "questions": [
     {
@@ -1202,6 +1202,168 @@
         0
       ],
       "explanation": "A CLI and an MCP server are different interfaces; bridging them requires real protocol support and security checks."
+    },
+    {
+      "id": "d1-13",
+      "domain": 1,
+      "module": 2,
+      "question": "A parent agent delegates implementation and security review. Which TWO design choices improve the handoff?",
+      "options": [
+        "Give each subagent a scoped task and relevant evidence.",
+        "Require identical models for every subagent.",
+        "Validate findings and coordinate dependencies in the parent.",
+        "Assume delegation always reduces aggregate token usage."
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Scoped context and parent-side validation support specialization without assuming cost savings."
+    },
+    {
+      "id": "d1-14",
+      "domain": 1,
+      "module": 2,
+      "question": "A compacted session omits an earlier approval constraint. What should the orchestrator do before continuing?",
+      "options": [
+        "Treat the summary as authorization.",
+        "Restore and verify the constraint from authoritative state.",
+        "Increase temperature.",
+        "Discard all approval checks."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Compaction is lossy; critical constraints must be retained and enforced independently."
+    },
+    {
+      "id": "d3-07",
+      "domain": 3,
+      "module": 3,
+      "question": "A Claude Code subagent performs read-only security review. Which configuration is appropriate?",
+      "options": [
+        "Give it every write tool by default.",
+        "Require the parent's exact model.",
+        "Scope its tools and instructions to the review task.",
+        "Disable all parent validation."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Subagents can have their own model, instructions and tool permissions."
+    },
+    {
+      "id": "d3-08",
+      "domain": 3,
+      "module": 3,
+      "question": "After clearing a Claude Code conversation, which assumption is safest?",
+      "options": [
+        "Project files and persistent instructions may still be available.",
+        "All project files have been deleted.",
+        "The API cache is necessarily invalidated.",
+        "All external permissions have been revoked."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Clearing conversation context is distinct from deleting persistent project state."
+    },
+    {
+      "id": "d5-10",
+      "domain": 5,
+      "module": 2,
+      "question": "A cached prefix consumes most of a request's context window. What does a cache hit change?",
+      "options": [
+        "It doubles the context window.",
+        "It removes the prefix from the model input.",
+        "It guarantees a correct answer.",
+        "It can reduce repeated processing cost and latency, but the prefix still occupies context."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Caching reuses processing rather than expanding context capacity."
+    },
+    {
+      "id": "d5-11",
+      "domain": 5,
+      "module": 2,
+      "question": "Before sending a large request, a developer calls the token counting endpoint. What should the result be used for?",
+      "options": [
+        "Estimating input context pressure while reserving output capacity.",
+        "Predicting the exact final output length.",
+        "Proving all request features are supported.",
+        "Guaranteeing a cache hit."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Token counting estimates input size and has feature-specific limitations."
+    },
+    {
+      "id": "d6-12",
+      "domain": 6,
+      "module": 2,
+      "question": "A RAG system retrieves relevant paragraphs but inserts them into the wrong prompt section. Which stage needs attention?",
+      "options": [
+        "Model sampling only.",
+        "Prompt assembly.",
+        "Embedding storage encryption only.",
+        "Output billing."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Retrieval and prompt assembly are separate stages; evidence must reach the model in a useful structure."
+    },
+    {
+      "id": "d6-13",
+      "domain": 6,
+      "module": 2,
+      "question": "A retrieval index returns tiny fragments without enough surrounding meaning. Which experiment is most relevant?",
+      "options": [
+        "Disable authorization.",
+        "Increase output temperature only.",
+        "Evaluate chunk size and overlap against representative retrieval queries.",
+        "Replace all source documents with model guesses."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Chunk boundaries affect whether retrieved evidence retains useful meaning."
+    },
+    {
+      "id": "d4-08",
+      "domain": 4,
+      "module": 4,
+      "question": "A team compares indexed RAG with iterative file search. Which TWO evaluation dimensions are useful?",
+      "options": [
+        "Evidence relevance and freshness.",
+        "Whether every query uses the same number of tools.",
+        "Latency and total cost for representative tasks.",
+        "Whether the system always selects the largest model."
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Compare retrieval quality and operational trade-offs on actual workloads."
+    },
+    {
+      "id": "d7-06",
+      "domain": 7,
+      "module": 4,
+      "question": "A retrieval index contains documents from multiple tenants. What must happen before retrieved text enters the prompt?",
+      "options": [
+        "Ask the model to ignore unauthorized text after retrieval.",
+        "Enforce tenant access restrictions in the retrieval layer.",
+        "Trust embedding similarity as permission.",
+        "Cache all tenants together without isolation."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Retrieval authorization must be enforced before exposing evidence to the model."
     }
   ]
 }
