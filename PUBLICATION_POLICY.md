@@ -10,6 +10,11 @@ The public repository is maintained independently of the private study workspace
 
 Copy these source files into the **same relative paths** in this public repository after a content and link review:
 
+- `docs/units/02-prompt-engineering.md`
+- `docs/units/02-prompting-craft.md`
+- `docs/units/02-extended-thinking.md`
+- `docs/units/02-streaming.md`
+- `docs/units/02-context-engineering.md`
 - `docs/00-general-glossary.md`
 - `docs/01-glossary.md`
 - `docs/01-messages-api.md`
