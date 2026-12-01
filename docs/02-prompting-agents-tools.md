@@ -2,7 +2,7 @@
 
 ## Production prompting
 
-Specify the objective, context, boundaries, response format, and success criteria. Use examples when they clarify the target behavior. Validate structured results in code; prompting is **not** a security boundary.
+See the dedicated [Production prompting](units/02-prompt-engineering.md) unit for the explanation, examples and practice.
 
 ## Tool-use loop
 
@@ -31,45 +31,11 @@ Reference: <https://platform.claude.com/docs/en/agents-and-tools/tool-use/overvi
 
 ## Debugging a prompt — support ticket classifier
 
-Scenario: the router expects `BILLING`, `TECHNICAL`, or `ESCALATION`, but a vague instruction produces inconsistent capitalization or entire sentences. Add output constraints and delimited examples:
-
-```text
-System: Classify each ticket into exactly one of BILLING, TECHNICAL, ESCALATION. Return only the label.
-<example><sample_input>Charged twice for April.</sample_input><ideal_output>BILLING</ideal_output></example>
-<example><sample_input>The API returns 429.</sample_input><ideal_output>TECHNICAL</ideal_output></example>
-<example><sample_input>I need a supervisor to resolve this dispute.</sample_input><ideal_output>ESCALATION</ideal_output></example>
-User: <ticket>I was charged twice for the same month.</ticket>
-```
-
-**Curated improvement:** demonstrate all three classes and define precedence when a ticket fits multiple categories. Validate the label before the router. For a machine-enforced JSON contract, use JSON outputs with an enum-valued field and adapt the consumer accordingly.
-
-Source: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).
+See the dedicated [Debugging a prompt — support ticket classifier](units/02-prompting-craft.md) unit for the explanation, examples and practice.
 
 ## Strict Tool Use — Kubernetes example
 
-Consider a tool `get_pod_logs` with `namespace` (string) and `tail_lines` (integer). Without Strict Tool Use, the model could supply the line count as text. However, the tool also needs a specific `pod`:
-
-```json
-{
-  "name": "get_pod_logs",
-  "description": "Retrieve logs from a named Kubernetes pod",
-  "strict": true,
-  "input_schema": {
-    "type": "object",
-    "properties": {
-      "namespace": {"type": "string"},
-      "pod": {"type": "string"},
-      "tail_lines": {"type": "integer"}
-    },
-    "required": ["namespace", "pod", "tail_lines"],
-    "additionalProperties": false
-  }
-}
-```
-
-A structurally valid call is `{"namespace":"production","pod":"api-123","tail_lines":100}`. The grammar prevents a string value for `tail_lines`. The backend still needs to validate identity, authorization, pod existence, and safe line-count limits. Numeric `minimum` and `maximum` constraints are not directly supported in the generation grammar. **Never invent a pod name** if the user did not identify it; resolve or request it.
-
-Source: [Structured Outputs — Strict Tool Use](https://platform.claude.com/docs/en/build-with-claude/structured-outputs).
+See the dedicated [Strict Tool Use — Kubernetes example](02-structured-outputs.md) unit for the explanation, examples and practice.
 
 ## Watch Out — Overlapping Tool Descriptions
 
@@ -213,40 +179,16 @@ The detailed notes on `JSON outputs`, `Strict Tool Use`, `grammar-constrained sa
 
 ## Checkpoint — support-ticket extraction with output constraints
 
-A checkpoint scenario starts with a system prompt that requests extraction but does not specify the required format. Unlike the single-label classifier, this task needs three fields. A minimal corrected instruction is:
-
-```text
-Extract exactly three fields from each ticket. Return only a JSON object:
-- category: string, one of billing, technical, escalation.
-- urgency: string, one of low, medium, high, critical.
-- summary: string, one sentence describing the issue.
-Do not include additional fields or surrounding text.
-```
-
-**Curated improvement:** define urgency criteria, category precedence, and what to do when fields are missing. A production deployment blocked by an API key failure may have category `technical`, but urgency depends on an explicit impact policy. Natural-language instructions do not guarantee valid JSON: use [JSON outputs](02-structured-outputs.md) for enforced machine-readable formats, then validate business rules. Include ambiguous and missing-data test cases.
-
-Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), [Structured Outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs).
+See the dedicated [Checkpoint — support-ticket extraction with output constraints](units/02-prompting-craft.md) unit for the explanation, examples and practice.
 
 ## Context engineering
 
-A context window limits the input and generated output of a request, not the lifetime of a session. Select relevant history, instructions, tool definitions and retrieved evidence; reserve capacity for output. Start model evaluation with a balanced candidate such as Sonnet, then compare quality, latency and cost against smaller or larger models using representative tasks.
+See the dedicated [Context engineering](units/02-context-engineering.md) unit for the explanation, examples and practice.
 
-| Strategy | Trade-off |
-|---|---|
-| Pruning or rewind | Remove irrelevant history while retaining necessary facts and valid message structure. |
-| Compaction | Summarize history to retain continuity; verify important constraints and decisions survive. |
-| Clearing | Start a fresh conversation; external project files and persistent configuration may still be available. |
-| Subagent handoff | Isolate a scoped task and return relevant findings; total token consumption is not necessarily lower. |
+## Streaming responses and interruption safety
 
-Prompt caching reuses processing of matching prefixes, not context capacity. Explicit `cache_control` breakpoints and automatic caching are available in supported configurations. Cache reads and writes still count toward the window. Token counting estimates input size before inference; some server tools, MCP and file or URL sources are unsupported by the counting endpoint.
+See [Streaming Responses](units/02-streaming.md).
 
-Retrieval-augmented generation (RAG) supplies retrieved evidence to a model at inference time. Evaluate chunk boundaries, retrieval relevance and prompt assembly separately. An indexed retrieval pipeline and iterative file search are alternative or complementary designs; measure freshness, access control, retrieval quality and cost.
+## Choosing a thinking configuration
 
-Subagents can specialize in implementation, testing, security review or benchmarking. In Claude Code they have separate context windows and configurable models, instructions and tools. The parent should coordinate dependencies, validate results and retain critical evidence rather than relying solely on summaries.
-
-Official references:
-
-- [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
-- [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
-- [Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting)
-- [Claude Code subagents](https://code.claude.com/docs/en/sub-agents)
+See [Extended Thinking](units/02-extended-thinking.md).
