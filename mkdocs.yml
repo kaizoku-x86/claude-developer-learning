@@ -41,6 +41,11 @@ nav:
       - Module 1 — API and Models:
           - Messages API: 01-messages-api.md
       - Module 2 — Prompting and Agents:
+          - Prompt Engineering Fundamentals: units/02-prompt-engineering.md
+          - Prompting Craft and Debugging: units/02-prompting-craft.md
+          - Extended Thinking: units/02-extended-thinking.md
+          - Streaming Responses: units/02-streaming.md
+          - Context Engineering: units/02-context-engineering.md
           - Tool Use and Agents: 02-prompting-agents-tools.md
           - Structured Outputs: 02-structured-outputs.md
           - Tool Selection: modules/02-tool-selection.md
